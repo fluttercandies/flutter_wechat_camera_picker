@@ -671,7 +671,7 @@ class CameraPickerState extends State<CameraPicker>
         }
       }
     });
-    return lock.future.catchError((e, s) {
+    return lock.future.catchError((Object e, StackTrace s) {
       handleErrorWithHandler(e, s, pickerConfig.onError);
     }).whenComplete(() {
       initializeLock = null;
@@ -1064,14 +1064,14 @@ class CameraPickerState extends State<CameraPicker>
         wrapControllerMethod<void>(
           'setFocusMode',
           () => controller.setFocusMode(FocusMode.locked),
-        ).catchError((e, s) {
+        ).catchError((Object e, StackTrace s) {
           handleErrorWithHandler(e, s, pickerConfig.onError);
         }),
         if (previousExposureMode != ExposureMode.locked)
           wrapControllerMethod<void>(
             'setExposureMode',
             () => controller.setExposureMode(ExposureMode.locked),
-          ).catchError((e, s) {
+          ).catchError((Object e, StackTrace s) {
             handleErrorWithHandler(e, s, pickerConfig.onError);
           }),
       ]);
