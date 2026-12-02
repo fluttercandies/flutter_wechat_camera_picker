@@ -136,7 +136,7 @@ class CameraPickerViewerState extends State<CameraPickerViewer> {
     if (pickerConfig.shouldDeletePreviewFile &&
         pickerConfig.onEntitySaving == null &&
         previewFile.existsSync()) {
-      previewFile.delete().catchError((e, s) {
+      previewFile.delete().catchError((Object e, StackTrace s) {
         handleErrorWithHandler(e, s, onError);
         return previewFile;
       });

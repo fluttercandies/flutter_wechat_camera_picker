@@ -671,7 +671,7 @@ class CameraPickerState extends State<CameraPicker>
         }
       }
     });
-    return lock.future.catchError((e, s) {
+    return lock.future.catchError((Object e, StackTrace s) {
       handleErrorWithHandler(e, s, pickerConfig.onError);
     }).whenComplete(() {
       initializeLock = null;
@@ -1064,14 +1064,14 @@ class CameraPickerState extends State<CameraPicker>
         wrapControllerMethod<void>(
           'setFocusMode',
           () => controller.setFocusMode(FocusMode.locked),
-        ).catchError((e, s) {
+        ).catchError((Object e, StackTrace s) {
           handleErrorWithHandler(e, s, pickerConfig.onError);
         }),
         if (previousExposureMode != ExposureMode.locked)
           wrapControllerMethod<void>(
             'setExposureMode',
             () => controller.setExposureMode(ExposureMode.locked),
-          ).catchError((e, s) {
+          ).catchError((Object e, StackTrace s) {
             handleErrorWithHandler(e, s, pickerConfig.onError);
           }),
       ]);
@@ -1105,6 +1105,9 @@ class CameraPickerState extends State<CameraPicker>
         file: file,
         viewType: CameraPickerViewType.image,
       );
+      if (!mounted) {
+        return;
+      }
       if (entity != null) {
         if (pickerConfig.onPickConfirmed case final onPickConfirmed?) {
           onPickConfirmed(entity);
@@ -1250,7 +1253,7 @@ class CameraPickerState extends State<CameraPicker>
         file: file,
         viewType: CameraPickerViewType.video,
       );
-      if (!canHandleStoppedRecording(currentController)) {
+      if (!mounted || !canHandleStoppedRecording(currentController)) {
         return;
       }
       if (entity != null) {
@@ -1282,24 +1285,32 @@ class CameraPickerState extends State<CameraPicker>
     required XFile file,
     required CameraPickerViewType viewType,
   }) async {
-    final FileImage? image;
-    if (viewType == CameraPickerViewType.image) {
-      image = FileImage(File(file.path));
-      await precacheImage(FileImage(File(file.path)), context);
-    } else {
-      image = null;
+    final image = viewType == CameraPickerViewType.image
+        ? FileImage(File(file.path))
+        : null;
+    try {
+      if (image != null && mounted) {
+        await precacheImage(image, context);
+      }
+      if (!mounted) {
+        if (pickerConfig.shouldDeletePreviewFile &&
+            pickerConfig.onEntitySaving == null) {
+          await deleteCapturedFile(file);
+        }
+        return null;
+      }
+      return await CameraPickerViewer.pushToViewer(
+        context,
+        pickerConfig: pickerConfig,
+        viewType: viewType,
+        previewXFile: file,
+      );
+    } finally {
+      if (image != null) {
+        final evicted = PaintingBinding.instance.imageCache.evict(image);
+        realDebugPrint('Preview image cache evicted: $evicted');
+      }
     }
-    final result = await CameraPickerViewer.pushToViewer(
-      context,
-      pickerConfig: pickerConfig,
-      viewType: viewType,
-      previewXFile: file,
-    );
-    if (image != null) {
-      final evicted = PaintingBinding.instance.imageCache.evict(image);
-      realDebugPrint('Preview image cache evicted: $evicted');
-    }
-    return result;
   }
 
   ////////////////////////////////////////////////////////////////////////////
