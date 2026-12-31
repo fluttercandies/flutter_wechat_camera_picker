@@ -40,10 +40,6 @@ android {
         versionName flutterVersionName
     }
 
-    kotlinOptions {
-        jvmTarget = '17'
-    }
-
     compileOptions {
         // Sets Java compatibility to Java 17
         sourceCompatibility JavaVersion.VERSION_17
@@ -73,6 +69,12 @@ android {
 
     lint {
         disable 'InvalidPackage'
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
     }
 }
 
