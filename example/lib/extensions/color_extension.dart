@@ -3,7 +3,7 @@
 // in the LICENSE file.
 // ignore_for_file: deprecated_member_use
 
-import 'package:flutter/material.dart'
+import 'package:material_ui/material_ui.dart'
     show Color, Colors, HSLColor, MaterialColor;
 
 extension ColorExtension on Color {

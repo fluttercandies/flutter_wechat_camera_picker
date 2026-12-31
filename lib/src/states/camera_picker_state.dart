@@ -11,9 +11,9 @@ import 'package:camera_platform_interface/camera_platform_interface.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sensors_plus/sensors_plus.dart';
 import 'package:wechat_picker_library/wechat_picker_library.dart';
 
@@ -1401,7 +1401,7 @@ class CameraPickerState extends State<CameraPicker>
       );
     }
     return buildInitializeWrapper(
-      builder: (CameraValue v, __) {
+      builder: (CameraValue v, _) {
         if (v.isRecordingVideo) {
           return const SizedBox.shrink();
         }
@@ -1728,7 +1728,7 @@ class CameraPickerState extends State<CameraPicker>
 
     return ValueListenableBuilder<double>(
       valueListenable: currentExposureSliderOffset,
-      builder: (_, double exposure, __) {
+      builder: (_, double exposure, _) {
         final double topByCurrentExposure =
             (minAvailableExposureOffset.abs() - exposure) *
                 (height - size * 3) /
@@ -1904,7 +1904,7 @@ class CameraPickerState extends State<CameraPicker>
 
     return ValueListenableBuilder<Offset?>(
       valueListenable: lastExposurePoint,
-      builder: (_, Offset? point, __) {
+      builder: (_, Offset? point, _) {
         if (point == null) {
           return const SizedBox.shrink();
         }

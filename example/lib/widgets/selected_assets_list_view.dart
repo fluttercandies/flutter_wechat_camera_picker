@@ -2,7 +2,7 @@
 // Use of this source code is governed by an Apache license that can be found
 // in the LICENSE file.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:wechat_camera_picker/wechat_camera_picker.dart';
 
 import '../extensions/l10n_extensions.dart';
@@ -25,7 +25,7 @@ class SelectedAssetsListView extends StatelessWidget {
     final AssetEntity asset = assets.elementAt(index);
     return ValueListenableBuilder<bool>(
       valueListenable: isDisplayingDetail,
-      builder: (_, bool value, __) => GestureDetector(
+      builder: (_, bool value, _) => GestureDetector(
         onTap: () async {
           if (value) {
             showDialog(
@@ -85,7 +85,7 @@ class SelectedAssetsListView extends StatelessWidget {
                   Positioned.fill(child: _selectedAssetWidget(context, index)),
                   ValueListenableBuilder<bool>(
                     valueListenable: isDisplayingDetail,
-                    builder: (_, bool value, __) => AnimatedPositioned(
+                    builder: (_, bool value, _) => AnimatedPositioned(
                       duration: kThemeAnimationDuration,
                       top: value ? 6.0 : -30.0,
                       right: value ? 6.0 : -30.0,
@@ -105,7 +105,7 @@ class SelectedAssetsListView extends StatelessWidget {
   Widget build(BuildContext context) {
     return ValueListenableBuilder<bool>(
       valueListenable: isDisplayingDetail,
-      builder: (_, bool value, __) => AnimatedContainer(
+      builder: (_, bool value, _) => AnimatedContainer(
         duration: kThemeChangeDuration,
         curve: Curves.easeInOut,
         height: assets.isNotEmpty

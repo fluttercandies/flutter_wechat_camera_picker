@@ -2,7 +2,7 @@
 // Use of this source code is governed by an Apache license that can be found
 // in the LICENSE file.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:wechat_picker_library/wechat_picker_library.dart';
 
 import '../internals/methods.dart';
@@ -73,7 +73,7 @@ class _CircleProgressState extends State<CameraProgressButton>
       child: RepaintBoundary(
         child: AnimatedBuilder(
           animation: progressController,
-          builder: (_, __) => CircularProgressIndicator(
+          builder: (_, _) => CircularProgressIndicator(
             color: widget.ringsColor,
             strokeWidth: widget.ringsWidth,
             value: progressController.value,

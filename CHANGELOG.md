@@ -8,7 +8,14 @@ See the [Migration Guide](guides/migration_guide.md) for breaking changes betwee
 
 ## Unreleased
 
-*None.*
+**Breaking changes**
+
+- Migrate from `package:flutter/material.dart` to `material_ui`. Types such as `ThemeData` in the public API now come from `material_ui`.
+- Drop support for Flutter versions below 3.44.0.
+
+**Fixes**
+
+- Fix the picker failing to open in apps that have migrated to `material_ui`.
 
 ## 4.6.0
 
