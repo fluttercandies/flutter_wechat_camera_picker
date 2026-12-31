@@ -31,11 +31,12 @@ See the [Migration Guide][] to learn how to migrate between breaking changes.
 The package only guarantees that it will work on **the stable version of Flutter**.
 We won't update it in real-time to align with other channels of Flutter.
 
-|        | 3.3.0 | 3.16.0 | 3.22.0 |
-|--------|:-----:|:------:|:------:|
-| 4.4.0+ |   ❌   |   ✅    |   ✅    |
-| 4.2.0+ |   ❌   |   ✅    |   ❌    |
-| 4.0.0+ |   ✅   |   ❌    |   ❌    |
+|        | 3.3.0 | 3.16.0 | 3.22.0 | 3.44.0 |
+|--------|:-----:|:------:|:------:|:------:|
+| 5.0.0+ |   ❌   |   ❌    |   ❌    |   ✅    |
+| 4.4.0+ |   ❌   |   ✅    |   ✅    |   ❌    |
+| 4.2.0+ |   ❌   |   ✅    |   ❌    |   ❌    |
+| 4.0.0+ |   ✅   |   ❌    |   ❌    |   ❌    |
 
 ## Package credits
 

@@ -4,8 +4,8 @@ version: 4.6.0+46
 publish_to: none
 
 environment:
-  sdk: ^3.3.0
-  flutter: '>=3.19.0'
+  sdk: ^3.12.0
+  flutter: '>=3.44.0'
 
 dependencies:
   flutter:
@@ -17,11 +17,21 @@ dependencies:
   wechat_camera_picker:
     path: ../
 
+  cupertino_ui: ^1.0.2
+  material_ui: ^1.2.0
   package_info_plus: '>=7.0.0 <10.0.0'
   video_player: ^2.7.0
 
 dev_dependencies:
   flutter_lints: any
+
+# TODO(Ituking): Remove once wechat_picker_library 2.0.0 is published.
+# https://github.com/fluttercandies/flutter_wechat_picker_library/pull/8
+dependency_overrides:
+  wechat_picker_library:
+    git:
+      url: https://github.com/Ituking/flutter_wechat_picker_library.git
+      ref: 8eb85d37f333917a2e346bf6705618f2188b0969
 
 flutter:
   uses-material-design: true

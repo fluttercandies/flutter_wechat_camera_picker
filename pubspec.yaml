@@ -15,19 +15,20 @@ repository: https://github.com/fluttercandies/flutter_wechat_camera_picker
 issue_tracker: https://github.com/fluttercandies/flutter_wechat_camera_picker/issues
 
 environment:
-  sdk: ^3.4.0
-  flutter: '>=3.22.0'
+  sdk: ^3.12.0
+  flutter: '>=3.44.0'
 
 dependencies:
   flutter:
     sdk: flutter
 
-  wechat_picker_library: ^1.0.7
+  wechat_picker_library: ^2.0.0
 
   camera: '>=0.10.0 <0.13.0'
   camera_platform_interface: ^2.1.5
 
   collection: ^1.18.0
+  material_ui: ^1.2.0
   path: ^1.8.0
   photo_manager: ^3.2.3
   photo_manager_image_provider: ^2.0.0
@@ -36,6 +37,14 @@ dependencies:
 
 dev_dependencies:
   flutter_lints: any
+
+# TODO(Ituking): Remove once wechat_picker_library 2.0.0 is published.
+# https://github.com/fluttercandies/flutter_wechat_picker_library/pull/8
+dependency_overrides:
+  wechat_picker_library:
+    git:
+      url: https://github.com/Ituking/flutter_wechat_picker_library.git
+      ref: 8eb85d37f333917a2e346bf6705618f2188b0969
 
 screenshots:
   - description: 'Screenshot 1'

@@ -5,12 +5,16 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as path;
 import 'package:video_player/video_player.dart';
 import 'package:wechat_picker_library/wechat_picker_library.dart';
+// `material_ui` also exports a `LoadingIndicator` since 1.14.0.
+import 'package:wechat_picker_library/wechat_picker_library.dart'
+    as picker_library
+    show LoadingIndicator;
 
 import '../constants/config.dart';
 import '../internals/singleton.dart';
@@ -179,7 +183,7 @@ class CameraPickerViewerState extends State<CameraPickerViewer> {
         androidPermission: AndroidPermission(
           type: switch ((
             pickerConfig.enableRecording,
-            pickerConfig.enableTapRecording
+            pickerConfig.enableTapRecording,
           )) {
             (true, false) => RequestType.common,
             (true, true) => RequestType.video,
@@ -189,7 +193,8 @@ class CameraPickerViewerState extends State<CameraPickerViewer> {
         ),
       );
       final ps = await PhotoManager.requestPermissionExtend(
-        requestOption: pickerConfig.permissionRequestOption ??
+        requestOption:
+            pickerConfig.permissionRequestOption ??
             defaultPermissionRequestOption,
       );
       if (ps == PermissionState.authorized || ps == PermissionState.limited) {
@@ -384,7 +389,9 @@ class CameraPickerViewerState extends State<CameraPickerViewer> {
       child: AnimatedOpacity(
         duration: kThemeAnimationDuration,
         opacity: isSavingEntity ? 1 : 0,
-        child: LoadingIndicator(tip: Singleton.textDelegate.saving),
+        child: picker_library.LoadingIndicator(
+          tip: Singleton.textDelegate.saving,
+        ),
       ),
     );
   }
@@ -411,7 +418,8 @@ class CameraPickerViewerState extends State<CameraPickerViewer> {
         }
       },
       child: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: pickerConfig.systemOverlayStyle ??
+        value:
+            pickerConfig.systemOverlayStyle ??
             CameraPickerConfig.defaultSystemOverlayStyle,
         child: Theme(
           data: theme,

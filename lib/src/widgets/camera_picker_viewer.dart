@@ -5,7 +5,7 @@
 import 'dart:async';
 
 import 'package:camera/camera.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../constants/config.dart';
 import '../internals/singleton.dart';
@@ -53,7 +53,7 @@ class CameraPickerViewer extends StatefulWidget {
       rootNavigator: useRootNavigator,
     ).push<AssetEntity?>(
       PageRouteBuilder<AssetEntity?>(
-        pageBuilder: (_, __, ___) => CameraPickerViewer._(
+        pageBuilder: (_, _, _) => CameraPickerViewer._(
           key: key,
           viewType: viewType,
           previewXFile: previewXFile,

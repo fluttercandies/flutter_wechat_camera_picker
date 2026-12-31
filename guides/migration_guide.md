@@ -8,7 +8,25 @@ This document gathered all breaking changes and migrations requirement between m
 
 ## Versions
 
+- [5.0.0](#500)
 - [4.0.0](#400)
+
+## 5.0.0
+
+### Summary
+
+The package now uses `material_ui` instead of the deprecated `package:flutter/material.dart`,
+and requires Flutter 3.44.0 or later.
+The two libraries declare separate types, so apps need to migrate to `material_ui` as well.
+
+### Details
+
+- `ThemeData` in the public API, such as `CameraPickerConfig.theme` and `CameraPicker.themeData`,
+  now comes from `material_ui`.
+- The picker reads `MaterialLocalizations` from `material_ui`.
+  Use the `MaterialApp` and `GlobalMaterialLocalizations.delegate` from `material_ui`.
+
+Run `dart fix --apply --code=migrate_design_widgets` to migrate most of the imports.
 
 ## 4.0.0
 
